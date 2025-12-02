@@ -1,0 +1,162 @@
+/* Layout global */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: radial-gradient(circle at top, #1d2733 0, #050608 55%);
+    color: #e0e0e0;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    text-align: center;
+    padding: 15px 10px 5px;
+}
+
+h1 {
+    margin: 0;
+    font-size: 26px;
+    color: #00c8ff;
+}
+
+.subtitle {
+    margin-top: 4px;
+    font-size: 14px;
+    color: #b0bec5;
+}
+
+main {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 10px 20px 20px;
+}
+
+/* Panneau de gauche */
+.left-panel {
+    width: 320px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.card {
+    background: rgba(15, 18, 24, 0.95);
+    border-radius: 10px;
+    border: 1px solid #263238;
+    padding: 12px 14px;
+    box-shadow: 0 0 20px rgba(0, 200, 255, 0.08);
+}
+
+.card h2 {
+    font-size: 18px;
+    margin: 0 0 8px;
+    color: #80d8ff;
+}
+
+.card p {
+    margin: 4px 0;
+}
+
+/* Contrôles */
+.controls {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+button {
+    flex: 1;
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    background: linear-gradient(135deg, #00c8ff, #007bff);
+    color: #fff;
+    box-shadow: 0 0 8px rgba(0, 200, 255, 0.5);
+    transition: transform 0.08s ease, box-shadow 0.1s ease, filter 0.1s ease;
+}
+
+button:hover {
+    filter: brightness(1.05);
+    box-shadow: 0 0 12px rgba(0, 200, 255, 0.8);
+}
+
+button:active {
+    transform: scale(0.96);
+}
+
+button.paused {
+    background: linear-gradient(135deg, #ff9100, #ff3d00);
+    box-shadow: 0 0 8px rgba(255, 145, 0, 0.6);
+}
+
+.slider-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 4px;
+}
+
+.slider-group label {
+    font-size: 14px;
+    color: #cfd8dc;
+}
+
+#speedRange {
+    width: 100%;
+}
+
+#speedLabel {
+    font-size: 13px;
+    color: #90a4ae;
+}
+
+/* Tableau des voies */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+th,
+td {
+    border-bottom: 1px solid #263238;
+    padding: 4px 6px;
+    text-align: center;
+}
+
+th {
+    background: #102027;
+    color: #eceff1;
+    font-weight: normal;
+}
+
+tr:nth-child(even) td {
+    background: #11161c;
+}
+
+/* Panneau canvas */
+.canvas-panel {
+    flex: 0 0 auto;
+}
+
+canvas {
+    border-radius: 16px;
+    background: #11161c;
+    border: 2px solid #1e272f;
+    box-shadow: 0 0 30px rgba(0, 200, 255, 0.4);
+}
+
+/* Footer */
+footer {    
+    text-align: center;
+    font-size: 12px;
+    padding: 5px;
+    color: #78909c;
+}

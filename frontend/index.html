@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrefour Intelligent ARN</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: radial-gradient(circle at top, #1d2733 0%, #050608 55%);
+            color: #e0e0e0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+        }
+
+        header {
+            text-align: center;
+            padding: 20px 10px 10px;
+        }
+
+        h1 {
+            font-size: 28px;
+            color: #00c8ff;
+            margin-bottom: 8px;
+            text-shadow: 0 0 20px rgba(0, 200, 255, 0.5);
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: #b0bec5;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        main {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 20px;
+            padding: 20px;
+            flex-wrap: wrap;
+        }
+
+        .left-panel {
+            width: 340px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .card {
+            background: rgba(15, 18, 24, 0.95);
+            border-radius: 12px;
+            border: 1px solid #263238;
+            padding: 16px;
+            box-shadow: 0 4px 20px rgba(0, 200, 255, 0.1);
+            transition: box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            box-shadow: 0 6px 25px rgba(0, 200, 255, 0.15);
+        }
+
+        .card h2 {
+            font-size: 18px;
+            margin-bottom: 12px;
+            color: #80d8ff;
+            border-bottom: 2px solid #263238;
+            padding-bottom: 8px;
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #1a1f26;
+        }
+
+        .stat-row:last-child {
+            border-bottom: none;
+        }
+
+        .stat-label {
+            color: #b0bec5;
+            font-size: 14px;
+        }
+
+        .stat-value {
+            color: #00e5ff;
+            font-weight: bold;
+            font-size: 15px;
+        }
+
+        .controls {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        button {
+            padding: 10px 16px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+            background: linear-gradient(135deg, #00c8ff, #007bff);
+            color: #fff;
+            box-shadow: 0 2px 10px rgba(0, 200, 255, 0.3);
+            transition: all 0.2s ease;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 200, 255, 0.5);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .slider-group {
+            margin-top: 8px;
+        }
+
+        .slider-group label {
+            display: block;
+            font-size: 14px;
+            color: #cfd8dc;
+            margin-bottom: 6px;
+        }
+
+        .slider-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        input[type="range"] {
+            flex: 1;
+            height: 6px;
+            border-radius: 3px;
+            background: #263238;
+            outline: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #00c8ff, #007bff);
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(0, 200, 255, 0.5);
+        }
+
+        #speedLabel {
+            font-size: 14px;
+            color: #00e5ff;
+            font-weight: bold;
+            min-width: 40px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        th,
+        td {
+            padding: 10px 8px;
+            text-align: center;
+            border-bottom: 1px solid #263238;
+        }
+
+        th {
+            background: #102027;
+            color: #eceff1;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 11px;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            color: #cfd8dc;
+        }
+
+        tr:hover td {
+            background: rgba(0, 200, 255, 0.05);
+        }
+
+        .light-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin: 0 auto;
+        }
+
+        .light-red {
+            background: #ff3b3b;
+            box-shadow: 0 0 10px #ff3b3b;
+        }
+
+        .light-orange {
+            background: #ffb82a;
+            box-shadow: 0 0 10px #ffb82a;
+        }
+
+        .light-green {
+            background: #2aff5c;
+            box-shadow: 0 0 10px #2aff5c;
+        }
+
+        .canvas-panel {
+            flex: 0 0 auto;
+        }
+
+        canvas {
+            border-radius: 16px;
+            background: #0a0e13;
+            border: 2px solid #1e272f;
+            box-shadow: 0 8px 40px rgba(0, 200, 255, 0.3);
+            display: block;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 12px;
+            padding: 20px;
+            color: #78909c;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .badge-active {
+            background: rgba(42, 255, 92, 0.2);
+            color: #2aff5c;
+            border: 1px solid #2aff5c;
+        }
+
+        .badge-waiting {
+            background: rgba(255, 59, 59, 0.2);
+            color: #ff3b3b;
+            border: 1px solid #ff3b3b;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>🚦 Carrefour Intelligent (IA + Arbre Rouge-Noir)</h1>
+        <p class="subtitle">
+            Simulation d'un carrefour urbain contrôlé par une IA utilisant un Arbre Rouge-Noir pour prioriser
+            dynamiquement les voies selon le trafic.
+        </p>
+    </header>
+
+    <main>
+        <section class="left-panel">
+            <div class="card">
+                <h2>📊 État Global</h2>
+                <div class="stat-row">
+                    <span class="stat-label">Cycle</span>
+                    <span class="stat-value" id="cycle">0</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">Phase active</span>
+                    <span class="stat-value" id="phase">-</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">Voie prioritaire</span>
+                    <span class="stat-value" id="prio">-</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>🎮 Contrôles</h2>
+                <div class="controls">
+                    <button id="btnPlayPause">⏸ Pause</button>
+                    <button id="btnStep">⏭ Step</button>
+                </div>
+                <div class="slider-group">
+                    <label for="speedRange">Vitesse de simulation</label>
+                    <div class="slider-container">
+                        <input type="range" id="speedRange" min="0.5" max="3" step="0.1" value="1">
+                        <span id="speedLabel">1.0x</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>🚗 Voies du Carrefour</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Voie</th>
+                            <th>Véhicules</th>
+                            <th>Attente</th>
+                            <th>Score</th>
+                            <th>Feu</th>
+                        </tr>
+                    </thead>
+                    <tbody id="lanesTableBody">
+                        <tr>
+                            <td colspan="5">Initialisation...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="canvas-panel">
+            <canvas id="carrefour" width="700" height="500"></canvas>
+        </section>
+    </main>
+
+    <footer>
+        <p>💡 Simulation intelligente avec priorité dynamique basée sur l'algorithme ARN (Arbre Rouge-Noir)</p>
+    </footer>
+
+    <script>
+        const canvas = document.getElementById("carrefour");
+        const ctx = canvas.getContext("2d");
+
+        const cycleSpan = document.getElementById("cycle");
+        const phaseSpan = document.getElementById("phase");
+        const prioSpan = document.getElementById("prio");
+        const lanesTableBody = document.getElementById("lanesTableBody");
+
+        const btnPlayPause = document.getElementById("btnPlayPause");
+        const btnStep = document.getElementById("btnStep");
+        const speedRange = document.getElementById("speedRange");
+        const speedLabel = document.getElementById("speedLabel");
+
+        let paused = false;
+        let stepOnce = false;
+        let speedFactor = 1;
+
+        // Simulation locale (sans backend)
+        let simulationState = {
+            cycle: 0,
+            phase: "EW",
+            prioritaire: "E",
+            voies: {
+                N: { nb: 0, attente: 0, score: 0, feu: "RED" },
+                S: { nb: 0, attente: 0, score: 0, feu: "RED" },
+                E: { nb: 0, attente: 0, score: 0, feu: "GREEN" },
+                W: { nb: 0, attente: 0, score: 0, feu: "GREEN" }
+            }
+        };
+
+        const cars = { N: [], S: [], E: [], W: [] };
+
+        const spawn = {
+            N: { x: 300, y: 530 },
+            S: { x: 300, y: -30 },
+            E: { x: -30, y: 300 },
+            W: { x: 630, y: 300 }
+        };
+
+        const directionVector = {
+            N: { dx: 0, dy: -1 },
+            S: { dx: 0, dy: 1 },
+            E: { dx: 1, dy: 0 },
+            W: { dx: -1, dy: 0 }
+        };
+
+        const stopZone = {
+            N: 320,
+            S: 180,
+            E: 380,
+            W: 220
+        };
+
+        function updateSimulation() {
+            simulationState.cycle++;
+
+            for (let d in simulationState.voies) {
+                const voie = simulationState.voies[d];
+
+                // Génération aléatoire de voitures
+                if (Math.random() < 0.35) {
+                    voie.nb = Math.min(voie.nb + 1, 8);
+                }
+
+                // Une voiture passe au vert
+                if (voie.feu === "GREEN" && voie.nb > 0) {
+                    voie.nb = Math.max(0, voie.nb - 1);
+                }
+
+                // Temps d'attente
+                if (voie.nb > 0) {
+                    voie.attente++;
+                } else {
+                    voie.attente = 0;
+                }
+
+                // Score ARN
+                voie.score = voie.attente + voie.nb * 3;
+            }
+
+            // Trouver la voie prioritaire
+            let maxScore = -1;
+            for (let d in simulationState.voies) {
+                if (simulationState.voies[d].score > maxScore) {
+                    maxScore = simulationState.voies[d].score;
+                    simulationState.prioritaire = d;
+                }
+            }
+
+            // Mise à jour des feux
+            if (["E", "W"].includes(simulationState.prioritaire)) {
+                simulationState.phase = "EW";
+                simulationState.voies.E.feu = "GREEN";
+                simulationState.voies.W.feu = "GREEN";
+                simulationState.voies.N.feu = "RED";
+                simulationState.voies.S.feu = "RED";
+            } else {
+                simulationState.phase = "NS";
+                simulationState.voies.N.feu = "GREEN";
+                simulationState.voies.S.feu = "GREEN";
+                simulationState.voies.E.feu = "RED";
+                simulationState.voies.W.feu = "RED";
+            }
+        }
+
+        function roundRect(x, y, w, h, r, fill) {
+            ctx.beginPath();
+            ctx.moveTo(x + r, y);
+            ctx.lineTo(x + w - r, y);
+            ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+            ctx.lineTo(x + w, y + h - r);
+            ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+            ctx.lineTo(x + r, y + h);
+            ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+            ctx.lineTo(x, y + r);
+            ctx.quadraticCurveTo(x, y, x + r, y);
+            ctx.fillStyle = fill;
+            ctx.fill();
+        }
+
+        function drawRoads() {
+            ctx.fillStyle = "#0a0e13";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Routes
+            ctx.fillStyle = "#2a2f36";
+            roundRect(260, 0, 80, 500, 12, "#2a2f36");
+            roundRect(0, 210, 700, 80, 12, "#2a2f36");
+
+            // Lignes blanches
+            ctx.fillStyle = "#ffffff";
+            for (let i = 0; i < 500; i += 40) {
+                ctx.fillRect(298, i, 4, 20);
+            }
+            for (let i = 0; i < 700; i += 40) {
+                ctx.fillRect(i, 248, 20, 4);
+            }
+
+            // Centre du carrefour
+            ctx.fillStyle = "#1a1f26";
+            ctx.fillRect(260, 210, 80, 80);
+        }
+
+        function drawLight(x, y, color) {
+            roundRect(x - 15, y - 45, 30, 90, 8, "#0c0d11");
+
+            const lights = {
+                red: color === "RED" ? "#ff3b3b" : "#331111",
+                orange: color === "ORANGE" ? "#ffb82a" : "#332211",
+                green: color === "GREEN" ? "#2aff5c" : "#113311"
+            };
+
+            ctx.shadowBlur = color !== "RED" ? 0 : 15;
+            ctx.shadowColor = lights.red;
+            roundRect(x - 8, y - 28, 16, 16, 4, lights.red);
+
+            ctx.shadowBlur = color !== "ORANGE" ? 0 : 15;
+            ctx.shadowColor = lights.orange;
+            roundRect(x - 8, y - 6, 16, 16, 4, lights.orange);
+
+            ctx.shadowBlur = color !== "GREEN" ? 0 : 15;
+            ctx.shadowColor = lights.green;
+            roundRect(x - 8, y + 16, 16, 16, 4, lights.green);
+
+            ctx.shadowBlur = 0;
+        }
+
+        function drawCar(x, y, color = "#00e5ff") {
+            ctx.shadowBlur = 8;
+            ctx.shadowColor = color;
+            roundRect(x - 10, y - 6, 20, 12, 3, color);
+
+            // Phares
+            ctx.fillStyle = "#ffeb3b";
+            ctx.fillRect(x - 8, y - 4, 3, 2);
+            ctx.fillRect(x - 8, y + 2, 3, 2);
+
+            ctx.shadowBlur = 0;
+        }
+
+        function updateCars(state, dt) {
+            const carSpeed = 60 * dt * speedFactor;
+
+            for (let dir of ["N", "S", "E", "W"]) {
+                const vect = directionVector[dir];
+                const list = cars[dir];
+                const maxCars = state.voies[dir].nb;
+
+                while (list.length < maxCars) {
+                    list.push({
+                        x: spawn[dir].x,
+                        y: spawn[dir].y,
+                        color: `hsl(${Math.random() * 360}, 70%, 60%)`
+                    });
+                }
+                while (list.length > maxCars) {
+                    list.pop();
+                }
+
+                for (let i = list.length - 1; i >= 0; i--) {
+                    const car = list[i];
+                    const stop = stopZone[dir];
+                    let canMove = true;
+
+                    if (state.voies[dir].feu !== "GREEN") {
+                        if (dir === "N" && car.y <= stop) canMove = false;
+                        if (dir === "S" && car.y >= stop) canMove = false;
+                        if (dir === "E" && car.x >= stop) canMove = false;
+                        if (dir === "W" && car.x <= stop) canMove = false;
+                    }
+
+                    if (canMove) {
+                        car.x += vect.dx * carSpeed;
+                        car.y += vect.dy * carSpeed;
+                    }
+
+                    // Retirer les voitures sorties
+                    if (car.x < -50 || car.x > 750 || car.y < -50 || car.y > 550) {
+                        list.splice(i, 1);
+                    }
+                }
+            }
+        }
+
+        function drawScene(state) {
+            drawRoads();
+
+            drawLight(300, 180, state.voies.N.feu);
+            drawLight(300, 320, state.voies.S.feu);
+            drawLight(420, 250, state.voies.E.feu);
+            drawLight(180, 250, state.voies.W.feu);
+
+            for (let dir of ["N", "S", "E", "W"]) {
+                for (let c of cars[dir]) {
+                    drawCar(c.x, c.y, c.color);
+                }
+            }
+        }
+
+        function updateUI(state) {
+            cycleSpan.textContent = state.cycle;
+            phaseSpan.textContent = state.phase;
+            prioSpan.textContent = state.prioritaire;
+
+            const directions = ["N", "S", "E", "W"];
+            const dirNames = { N: "Nord ⬆", S: "Sud ⬇", E: "Est ➡", W: "Ouest ⬅" };
+
+            lanesTableBody.innerHTML = directions.map(d => {
+                const voie = state.voies[d];
+                const lightClass = voie.feu === "RED" ? "light-red" :
+                    voie.feu === "ORANGE" ? "light-orange" : "light-green";
+                return `
+                    <tr>
+                        <td><strong>${dirNames[d]}</strong></td>
+                        <td>${voie.nb}</td>
+                        <td>${voie.attente}s</td>
+                        <td><strong>${voie.score}</strong></td>
+                        <td><span class="light-indicator ${lightClass}"></span></td>
+                    </tr>
+                `;
+            }).join("");
+        }
+
+        let lastTime = 0;
+        let updateCounter = 0;
+
+        function loop(t) {
+            const dt = (t - lastTime) / 1000;
+            lastTime = t;
+
+            if (!paused || stepOnce) {
+                updateCounter += dt;
+
+                if (updateCounter >= 0.5 / speedFactor) {
+                    updateSimulation();
+                    updateUI(simulationState);
+                    updateCounter = 0;
+                }
+
+                updateCars(simulationState, dt);
+                drawScene(simulationState);
+                stepOnce = false;
+            }
+
+            requestAnimationFrame(loop);
+        }
+
+        btnPlayPause.onclick = () => {
+            paused = !paused;
+            btnPlayPause.textContent = paused ? "▶ Reprendre" : "⏸ Pause";
+        };
+
+        btnStep.onclick = () => {
+            if (paused) {
+                stepOnce = true;
+                updateSimulation();
+                updateUI(simulationState);
+            }
+        };
+
+        speedRange.oninput = () => {
+            speedFactor = parseFloat(speedRange.value);
+            speedLabel.textContent = speedFactor.toFixed(1) + "x";
+        };
+
+        requestAnimationFrame(loop);
+    </script>
+</body>
+
+</html>
